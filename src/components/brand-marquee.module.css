@@ -1,0 +1,13 @@
+.marquee { padding-bottom: 12px; }
+.viewport { overflow: hidden; background: #fff; }
+.track { width: max-content; display: flex; animation: drift 32s linear infinite; }
+.group { display: flex; flex-shrink: 0; align-items: center; }
+.group a { display: flex; align-items: center; justify-content: center; gap: 20px; width: clamp(200px, 20vw, 280px); padding: 34px 20px; font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: .04em; text-decoration: none; color: #071b35; }
+.group svg { color: #73d8da; opacity: 0; transition: opacity .2s; }
+.group a:hover svg, .group a:focus-visible svg { opacity: 1; }
+.viewport:hover .track { animation-play-state: paused; }
+.viewport:focus-within { overflow-x: auto; }
+.viewport:focus-within .track { animation: none; transform: none; }
+.foot { padding-top: 20px; color: #b4cbd7; font-size: .75rem; }
+@keyframes drift { to { transform: translateX(-50%); } }
+@media(prefers-reduced-motion: reduce) { .track { animation: none; width: 100%; } .group { flex-wrap: wrap; width: 100%; justify-content: center; } .group a { width: auto; padding: 24px; } .group[aria-hidden="true"] { display: none; } }

@@ -1,0 +1,16 @@
+.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: max(360px, 33.333vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; border-left: 1px solid #e6edf1; background: #fff; color: #071b35; --ink: #071b35; --muted: #526579; --border: #dce5eb; overflow-y: auto; overscroll-behavior: contain; box-shadow: -20px 0 70px #071b3526; }
+.drawer[open] { animation: drawerEnter .4s cubic-bezier(.2,.7,.2,1); }
+.drawer::backdrop { background: #071b3580; backdrop-filter: blur(3px); }
+.heading { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 24px 58px; background: #ffffffed; border-bottom: 1px solid #e6edf1; }
+.heading > button { position: absolute; right: 12px; color: #0d3157; }
+.heading h2 { font-family: var(--font-body); font-size: 1.15rem; font-weight: 600; text-align: center; }
+.content { padding: 28px; }
+.content h2 { font-family: var(--font-body); font-size: 1.25rem; line-height: 1.4; }
+.content { text-align: center; font-size: .85rem; }
+.content p { margin-inline: auto; }
+.content form { text-align: left; }
+.stepLabel { color: #007580; font-size: .68rem; letter-spacing: .1em; outline: none; }
+.drawer a:focus-visible, .drawer button:focus-visible { outline-color: #007580; }
+@keyframes drawerEnter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@media(max-width: 767px) { .drawer { width: 100%; } .heading { padding: 22px 58px; } .content { padding: 20px; } }
+@media(prefers-reduced-motion: reduce) { .drawer[open] { animation: none; } }

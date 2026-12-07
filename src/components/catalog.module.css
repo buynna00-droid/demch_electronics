@@ -1,0 +1,43 @@
+.catalog { max-width: 1120px; padding-block: 28px 48px; }
+.heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
+.heading h1 { font-family: var(--font-body); font-weight: 600; font-size: clamp(1.4rem, 2.2vw, 1.8rem); letter-spacing: -.025em; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.catalog aside nav a, .catalog aside nav summary { font-size: .75rem; min-height: 44px; }
+.catalog aside :global(.eyebrow) { font-size: .68rem; color: #526579; letter-spacing: .08em; }
+.toolbar p { font-size: .78rem; color: #526579; }
+.sort { display: flex; align-items: center; position: relative; border: 1px solid #dce5eb; border-radius: 20px; background: #fff; padding: 0 16px; color: #526579; flex-shrink: 0; }
+.sort select { appearance: none; min-height: 44px; padding: 10px 24px 10px 8px; border: 0; background: transparent; color: #071b35; font: inherit; font-size: .78rem; font-weight: 500; cursor: pointer; max-width: 190px; }
+.sort > svg:last-of-type { position: absolute; right: 12px; pointer-events: none; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.grid .card { padding: 10px; border-radius: 14px; box-shadow: none; }
+.catalog .card h3, .catalogCards .card h3 { font-size: .82rem; line-height: 1.5; margin-top: 10px; }
+.catalog .image img, .catalogCards .image img { padding: 12px; }
+.catalog .brand, .catalogCards .brand { top: 8px; right: 8px; font-size: .625rem; padding: 2px 8px; }
+.catalog .price, .catalogCards .price { font-size: .85rem; margin-bottom: 10px; }
+.catalog .placeholder, .catalogCards .placeholder { font-size: .65rem; }
+.relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 280px)); gap: 28px; }
+.grid .card, .relatedGrid .card { background: #fff; border: 1px solid #dce5eb; }
+.relatedGrid .card { padding: 14px; border-radius: 18px; box-shadow: 0 6px 20px #071b3506; }
+.relatedGrid .card h3 { font-size: .85rem; line-height: 1.45; }
+.grid .image, .relatedGrid .image { border-radius: 12px; }
+.relatedGrid .price { font-size: .8rem; }
+@media(max-width: 899px) { .relatedGrid { grid-template-columns: repeat(2, minmax(0, 280px)); gap: 24px; } }
+@media(max-width: 539px) { .relatedGrid { grid-template-columns: minmax(0, 280px); } }
+.card { min-width: 0; display: flex; flex-direction: column; }
+.image { display: block; position: relative; aspect-ratio: 1; background: #eef0f2; border-radius: 16px; overflow: hidden; }
+.image img { object-fit: contain; padding: 20px; transition: transform .3s; }
+.image:hover img { transform: scale(1.04); }
+.placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #526579; font-size: .7rem; }
+.brand { position: absolute; top: 12px; right: 12px; padding: 3px 10px; border: 1px solid #dce5eb; border-radius: 999px; background: #fff; font-size: .65rem; color: #071b35; }
+.card h3 { font-family: var(--font-body); font-size: .9rem; line-height: 1.45; margin-top: 12px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.price { font-size: .85rem; font-weight: 600; margin-block: 8px 12px; margin-top: auto; padding-top: 8px; }
+.price del { color: #526579; font-weight: 400; font-size: .75rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 8px; }
+.actions > a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 8px; background: #071b35; color: #fff; border-radius: 999px; text-decoration: none; font-size: .72rem; }
+.actions > a:hover { background: #0d3157; }
+.clear { font-size: .78rem; }
+@media(max-width: 1199px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width: 639px) { .catalog { padding-top: 24px; } .grid { gap: 20px; grid-template-columns: minmax(0, 360px); } .heading, .toolbar { align-items: start; flex-wrap: wrap; } .sort select { max-width: 190px; } }
+@media(prefers-reduced-motion: reduce) { .image img { transition: none; } }

@@ -1,0 +1,26 @@
+[
+  {
+    "width": 320,
+    "status": "passed"
+  },
+  {
+    "width": 390,
+    "status": "passed"
+  },
+  {
+    "width": 768,
+    "status": "passed"
+  },
+  {
+    "width": 1440,
+    "status": "passed"
+  },
+  {
+    "check": "Reduced motion: static poster without video controls",
+    "status": "passed"
+  },
+  {
+    "check": "Video failure preserves poster, title and purchase navigation",
+    "status": "passed"
+  }
+]

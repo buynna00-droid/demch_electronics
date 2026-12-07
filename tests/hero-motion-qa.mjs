@@ -1,0 +1,60 @@
+import { chromium, expect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+const browser = await chromium.launch();
+const results = [];
+await mkdir('artifacts/hero-motion', { recursive: true });
+try {
+  for (const width of [320, 390, 768, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 1000 } });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto('http://localhost:3000');
+    await expect(page.locator('h1')).toHaveText('Цэвэр ус.');
+    await expect(page.getByText('DEMCH ELECTRONICS / ЭРҮҮЛ АМЬДРАЛЫН ТӨЛӨӨ', { exact: true })).toHaveCount(0);
+    await expect.poll(() => page.locator('video').evaluate(v => v.readyState)).toBeGreaterThan(2);
+    await expect.poll(() => page.locator('video').evaluate(v => v.currentTime)).toBeGreaterThan(.1);
+    expect(await page.locator('video').evaluate(v => v.muted && v.loop && v.playsInline)).toBe(true);
+    await expect(page.locator('section').first().getByRole('button')).toHaveCount(0);
+    const header = page.locator('header');
+    expect(await header.evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    const left = await page.locator('h1').evaluate(e => e.getBoundingClientRect().left);
+    const intro = await page.getByText('Таны гэр бүлд зориулсан орчин үеийн цэвэршүүлэлтийн шийдэл.', { exact: true }).evaluate(e => e.getBoundingClientRect().left);
+    expect(Math.abs(left - intro)).toBeLessThan(2);
+    await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' }));
+    await expect(header).toHaveAttribute('data-scrolled', 'true');
+    await expect.poll(() => header.evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgb(255, 255, 255)');
+    expect((await header.boundingBox()).y).toBe(0);
+    expect((await header.boundingBox()).height).toBe(64);
+    await page.getByRole('button', { name: 'Бүтээгдэхүүн хайх', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Бүтээгдэхүүн хайх' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.screenshot({ path: `artifacts/hero-motion/scrolled-${width}.png` });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(header).toHaveAttribute('data-scrolled', 'false');
+    await expect.poll(() => page.locator('video').evaluate(v => v.paused)).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.locator('h1').evaluate(e => getComputedStyle(e).fontFamily)).toContain('Cormorant Garamond');
+    await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+    const scan = await page.evaluate(() => window.axe.run(document));
+    expect(scan.violations.map(v => v.id)).toEqual([]);
+    await page.screenshot({ path: `artifacts/hero-motion/hero-${width}.png` });
+    expect(errors).toEqual([]); results.push({ width, status: 'passed' }); await page.close();
+  }
+  const reduced = await browser.newPage({ reducedMotion: 'reduce' });
+  await reduced.goto('http://localhost:3000');
+  await expect(reduced.getByRole('heading', { level: 1 })).toBeVisible();
+  expect(await reduced.locator('video').getAttribute('src')).toBeNull();
+  results.push({ check: 'Reduced motion: static poster without video controls', status: 'passed' });
+  await reduced.close();
+  const fallback = await browser.newPage();
+  await fallback.route('**/video/ocean-motion.mp4', r => r.abort());
+  await fallback.goto('http://localhost:3000');
+  await expect(fallback.locator('video')).toBeHidden();
+  await expect(fallback.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(fallback.getByRole('link', { name: 'Бүтээгдэхүүн үзэх', exact: false }).first()).toBeVisible();
+  results.push({ check: 'Video failure preserves poster, title and purchase navigation', status: 'passed' });
+  await fallback.close();
+} finally {
+  await browser.close(); await writeFile('artifacts/hero-motion/results.json', JSON.stringify(results, null, 2));
+}
+console.log(results);

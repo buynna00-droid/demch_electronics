@@ -1,0 +1,30 @@
+.journey { margin-block: 36px 64px; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; color: var(--muted); font-size: 13px; }
+.controls > div { display: flex; gap: 8px; }
+.controls button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: white; color: var(--navy); cursor: pointer; transition: background .2s, color .2s; }
+.controls button:hover:not(:disabled) { background: var(--navy); color: white; }
+.controls button:disabled { opacity: .35; cursor: default; }
+.rail { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #9dcdd8 transparent; border-radius: 20px; background: radial-gradient(ellipse at 40% 15%, #e0f3f780, transparent 65%); }
+.rail:focus-visible, .controls button:focus-visible { outline: 2px solid #00889b; outline-offset: 4px; }
+.track { --item-width: clamp(330px, 36vw, 460px); display: flex; width: max-content; position: relative; padding-bottom: 28px; }
+.wave { position: absolute; top: 0; left: 0; width: 100%; height: 180px; overflow: visible; pointer-events: none; }
+.wave path { fill: none; vector-effect: non-scaling-stroke; }
+.waveLine { stroke: #21a8bf; stroke-width: 2; }
+.waveShadow { stroke: #70c4d5; stroke-width: 9; opacity: .12; transform: translateY(13px); filter: blur(5px); }
+.service { position: relative; width: var(--item-width); flex: 0 0 var(--item-width); scroll-snap-align: start; padding: 0 28px; }
+.marker { position: relative; margin: 10px auto 0; width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid #deedf2; border-radius: 23px; background: #fff; color: #008ca5; box-shadow: 0 15px 28px #158da51c; }
+.copy { position: relative; padding-top: 100px; }
+.number { display: block; font-size: 56px; font-weight: 600; line-height: 1; color: #0d315726; pointer-events: none; }
+.copy h2 { font-family: inherit; font-size: clamp(22px, 2vw, 27px); font-weight: 600; line-height: 1.3; margin-top: 12px; margin-bottom: 26px; min-height: 2.6em; letter-spacing: -.025em; }
+.details { display: grid; gap: 21px; }
+.details h3 { font-family: inherit; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.details p, .details li { font-size: 13px; line-height: 1.85; color: var(--muted); }
+.details p { white-space: pre-line; }
+.details ol { display: grid; gap: 9px; padding-left: 18px; margin: 0; }
+.details li::marker { color: #00889b; font-weight: 600; }
+@media (max-width: 600px) {
+  .track { --item-width: min(86vw, 380px); }
+  .service { padding-inline: 18px; }
+  .copy h2 { font-size: 23px; }
+  .journey { margin-top: 20px; }
+}

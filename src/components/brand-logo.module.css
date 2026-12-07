@@ -1,0 +1,18 @@
+.logo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 10px; width: fit-content; background: transparent; color: inherit; }
+.logo img { display: block; width: auto; object-fit: contain; }
+.header { padding: 4px 6px; }
+.header img { height: 44px; }
+.name { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-body); line-height: 1.1; text-align: left; white-space: nowrap; }
+.name strong { font-size: 1.15rem; font-weight: 600; letter-spacing: .08em; }
+.name > span { font-size: .55rem; font-weight: 400; letter-spacing: .15em; }
+.footer { padding: 0; gap: 12px; }
+.footer img { height: 72px; }
+.footer .name strong { font-size: 1.3rem; }
+.footer .name > span { font-size: .62rem; }
+@media (max-width: 39.99rem) {
+  .header { padding: 4px 0; gap: 6px; }
+  .header img { height: 28px; }
+  .header .name { gap: 3px; }
+  .header .name strong { font-size: .9rem; letter-spacing: .03em; }
+  .header .name > span { font-size: .43rem; letter-spacing: .06em; }
+}

@@ -1,0 +1,31 @@
+.card { align-content: start; gap: 20px; }
+.card h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.details { display: grid; gap: 16px; border-top: 1px solid var(--border); padding-top: 20px; }
+.details h3, .terms h3 { font-family: inherit; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.details p, .details li { font-size: 14px; line-height: 1.75; color: var(--muted); }
+.details ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 7px; }
+.pricing { display: grid; gap: 20px; width: 100%; max-width: 900px; margin-inline: auto; }
+.heading { text-align: center; display: grid; justify-items: center; gap: 10px; }
+.heading p { margin-inline: auto; max-width: 640px; font-size: 14px; line-height: 1.7; }
+.heading h2 { font-family: inherit; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; }
+.priceList { margin: 0; padding: 0 22px; border: 1px solid var(--border); border-radius: 18px; background: white; color: var(--navy); }
+.priceRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 0; }
+.priceRow + .priceRow { border-top: 1px solid var(--border); }
+.priceRow dt { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.priceRow strong { font-size: 15px; font-weight: 600; }
+.icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: #eaf5fa; color: #00889b; }
+.description { display: block; margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.priceRow dd { margin: 0; text-align: right; font-size: 14px; font-weight: 600; }
+.price { color: #007f91; }
+.free { padding: 5px 10px; border-radius: 30px; background: #dff5e8; color: #14733c; font-size: 12px; }
+.terms p { max-width: none; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.terms { width: 100%; border-top: 1px solid var(--border); padding: 20px 22px 0; }
+@media (max-width: 600px) {
+  .priceList { padding: 0 16px; }
+  .terms { padding-inline: 16px; }
+  .priceRow { grid-template-columns: 1fr; gap: 10px; padding: 16px 0; }
+  .priceRow dt { gap: 12px; }
+  .priceRow dd { text-align: left; padding-left: 56px; }
+  .icon { width: 44px; height: 44px; border-radius: 12px; }
+  .priceRow strong { font-size: 14px; }
+}

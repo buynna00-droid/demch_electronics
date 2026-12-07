@@ -1,0 +1,22 @@
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 12px 20px; }
+.grid .card { position: relative; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #f3f6f7; box-shadow: none; transition: transform .25s ease; }
+@media(hover: hover) and (pointer: fine) { .grid .card:hover { transform: scale(1.025); z-index: 1; } }
+@media(prefers-reduced-motion: reduce) { .grid .card { transition: none; } .grid .card:hover { transform: none; } }
+.grid .visual { display: block; position: relative; flex-shrink: 0; aspect-ratio: 1; overflow: hidden; border-radius: 0; background: #f3f6f7; }
+.visual img { object-fit: contain; padding: 8px; }
+.placeholder { height: 100%; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; color: #526579; font-size: .75rem; }
+.caption { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; background: #f3f6f7; }
+.grid .caption h3 { font-family: var(--font-body); font-size: .9rem; font-weight: 400; line-height: 1.6; color: #071b35; }
+.caption h3 a { text-decoration: none; }
+.grid .arrow { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #dce5eb; border-radius: 50%; color: #071b35; }
+.grid .arrow:hover { background: #eef4f7; }
+@media(max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } }
+@media(max-width: 539px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.bannerSection { margin-top: 22px; padding-top: 28px; border-top: 1px solid #dce8ef; }
+.banner { position: relative; aspect-ratio: 3 / 1; overflow: hidden; border-radius: 18px; background: #c9e8ed; }
+.bannerImage { object-fit: cover; object-position: center 52%; }
+.banner button { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffffa6; border-radius: 50%; background: #ffffffdc; color: #071b35; box-shadow: 0 3px 14px #071b3526; }
+.previous { left: 16px; }
+.next { right: 16px; }
+.banner button:disabled { opacity: .45; cursor: default; }
+.banner button:hover:not(:disabled) { background: white; }

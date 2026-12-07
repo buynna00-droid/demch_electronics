@@ -1,0 +1,632 @@
+{
+  "date": "2026-12-04T08:47:35.037Z",
+  "checks": [
+    {
+      "name": "Route, links and axe /",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /products",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /categories/water-purifiers",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /categories/air-purifiers",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /categories/filters",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /categories/other-products",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /products/puriday-digital",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /products/stevoor-purifier-heater",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /products/ro-water-purifier",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /products/aqua-five-stage",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /products/samsung-air-purifier",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /products/macro-electric-boiler",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /services",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /services/delivery",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /services/installation",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /services/filter-replacement",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /services/warranty",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /about",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /contact",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /cart",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /checkout",
+      "status": "passed"
+    },
+    {
+      "name": "Route, links and axe /design-system",
+      "status": "passed"
+    },
+    {
+      "name": "All discovered internal links and fragments",
+      "status": "passed"
+    },
+    {
+      "name": "Category counts and product detail links",
+      "status": "passed"
+    },
+    {
+      "name": "Search, brand, price, sale, availability, sort and reset",
+      "status": "passed"
+    },
+    {
+      "name": "Desktop dropdown keyboard",
+      "status": "passed"
+    },
+    {
+      "name": "Cart add, quantity, persistence, remove",
+      "status": "passed"
+    },
+    {
+      "name": "Checkout validation, rural block, payment selection, installation and order",
+      "status": "passed"
+    },
+    {
+      "name": "Unknown-price checkout blocked",
+      "status": "passed"
+    },
+    {
+      "name": "Cart network failure and retry",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout 320",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout 375",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout 390",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout 768",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout 1280",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout 1440",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile drawer focus, escape and category route",
+      "status": "passed"
+    },
+    {
+      "name": "Local production navigation timing samples",
+      "status": "passed"
+    },
+    {
+      "name": "No uncaught browser exceptions",
+      "status": "passed"
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "/",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/products",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/categories/water-purifiers",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/categories/air-purifiers",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/categories/filters",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/categories/other-products",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/products/puriday-digital",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/products/stevoor-purifier-heater",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/products/ro-water-purifier",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/products/aqua-five-stage",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/products/samsung-air-purifier",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/products/macro-electric-boiler",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/services",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/services/delivery",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/services/installation",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/services/filter-replacement",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/services/warranty",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/about",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/contact",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/cart",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/checkout",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/design-system",
+      "violations": [],
+      "incomplete": [
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "route": "populated cart",
+      "violations": [],
+      "incomplete": [
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "route": "populated checkout",
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "order confirmation",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "mobile drawer",
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "performance": [
+    {
+      "ttfbMs": 44.89999997615814,
+      "loadMs": 155.90000000596046,
+      "fcpMs": 372,
+      "resourceTransferBytes": 8863
+    },
+    {
+      "ttfbMs": 47.80000001192093,
+      "loadMs": 167.2999999821186,
+      "fcpMs": 340,
+      "resourceTransferBytes": 8857
+    },
+    {
+      "ttfbMs": 47.29999998211861,
+      "loadMs": 177.60000002384186,
+      "fcpMs": 364,
+      "resourceTransferBytes": 8860
+    }
+  ],
+  "links": [
+    {
+      "href": "http://localhost:3105/#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/water-purifiers",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/air-purifiers",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/filters",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/other-products",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/about",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/cart",
+      "status": 200
+    },
+    {
+      "href": "tel:90371313",
+      "status": "external-not-requested"
+    },
+    {
+      "href": "http://localhost:3105/#discover",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/aqua-five-stage",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?product=aqua-five-stage",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/macro-electric-boiler",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?product=macro-electric-boiler",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/puriday-digital",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?product=puriday-digital",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/ro-water-purifier",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?product=ro-water-purifier",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/samsung-air-purifier",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?product=samsung-air-purifier",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/stevoor-purifier-heater",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?product=stevoor-purifier-heater",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/delivery",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/installation",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/filter-replacement",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/warranty",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products?brand=PURIDAY",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products?brand=STEVOOR",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products?brand=AQUA",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products?brand=MACRO",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products?brand=SAMSUNG",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?topic=bundle",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?topic=payment",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?topic=feedback",
+      "status": 200
+    },
+    {
+      "href": "tel:88373953",
+      "status": "external-not-requested"
+    },
+    {
+      "href": "mailto:demchelectronics@gmail.com",
+      "status": "external-not-requested"
+    },
+    {
+      "href": "https://www.facebook.com/profile.php?id=100057286697122",
+      "status": "external-not-requested"
+    },
+    {
+      "href": "http://localhost:3105/products#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/water-purifiers#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/air-purifiers#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/filters#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?topic=filter-replacement",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/categories/other-products#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/puriday-digital#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/stevoor-purifier-heater#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/ro-water-purifier#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/aqua-five-stage#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/samsung-air-purifier#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/products/macro-electric-boiler#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/delivery#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?topic=delivery",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/installation#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?topic=installation",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/filter-replacement#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/services/warranty#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact?topic=warranty",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/about#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/contact#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/cart#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/checkout#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#main",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#water",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#air",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#filters",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#other",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#services",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#about",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#contact",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#cards",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#colors",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#typography",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#components",
+      "status": 200
+    },
+    {
+      "href": "http://localhost:3105/design-system#rules",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,13 @@
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 31%); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #347083 transparent; padding: 8px 0 24px; }
+.rail > * { scroll-snap-align: start; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 20px; color: #b6ced8; font-size: .8rem; }
+.controls > div { display: flex; gap: 8px; }
+.controls button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 20px; border: 1px solid #477180; border-radius: 40px; background: #153749; color: #f2fbff; }
+.controls button:hover:not(:disabled) { background: #22566b; }
+.controls button:disabled { opacity: .4; }
+.categoryRail { grid-auto-columns: clamp(250px, 24vw, 310px); padding: 12px 8px 36px; scroll-padding-inline: 8px; }
+.centered { justify-content: center; padding-top: 32px; }
+.centered > div { padding: 6px; border: 1px solid #ffffff25; border-radius: 999px; background: #ffffff0d; }
+.centered button { background: #ffffff08; }
+@media(max-width: 39.99rem) { .rail { grid-auto-columns: 88%; } .controls { flex-direction: column; align-items: flex-start; } }
+@media(max-width: 39.99rem) { .centered { align-items: center; } }
