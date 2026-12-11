@@ -23,8 +23,15 @@ export function createLocalDatabase(directory?: string): Database {
     close: () => locked(() => engine.close()),
   };
 }
-function createPostgresDatabase(url: string): Database {
-  const pool = new pg.Pool({ connectionString: url, max: 10 });
+export function createPostgresDatabase(url: string): Database {
+  const needsNeonSsl = /\.neon\.tech(?:[:/]|$)/i.test(url) && !/[?&]sslmode=/i.test(url);
+  const pool = new pg.Pool({
+    connectionString: url,
+    max: 5,
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000,
+    ...(needsNeonSsl ? { ssl: { rejectUnauthorized: true } } : {}),
+  });
   return {
     query: (sql, values) => pool.query(sql, values),
     async transaction(work) {
@@ -39,7 +46,8 @@ function createPostgresDatabase(url: string): Database {
 const shared = globalThis as typeof globalThis & { demchDatabase?: Database; demchDatabaseReady?: Promise<void> };
 export function getDatabase(): Database {
   if (!shared.demchDatabase) {
-    if (process.env.DATABASE_URL) shared.demchDatabase = createPostgresDatabase(process.env.DATABASE_URL);
+    const connectionUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+    if (connectionUrl) shared.demchDatabase = createPostgresDatabase(connectionUrl);
     else {
       if (process.env.NODE_ENV === "production") throw new Error("Production requires DATABASE_URL; local storage is development only.");
       shared.demchDatabase = createLocalDatabase(path.resolve(/* turbopackIgnore: true */ process.env.LOCAL_DATABASE_PATH || ".data/commerce"));
