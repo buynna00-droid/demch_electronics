@@ -1,0 +1,455 @@
+/* Liquid-glass / aqua-morphism panel system inspired by frosted glass + 3D water droplets */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 56px 20px 64px;
+  margin-block: 16px 48px;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(168, 216, 255, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(120, 196, 255, 0.45) 0%, transparent 48%),
+    linear-gradient(145deg, #f3f9ff 0%, #e4f1fe 52%, #d8ecff 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stageEmbedded {
+  position: relative;
+  padding: 36px 0 8px;
+  isolation: isolate;
+}
+
+/* Organic 3D water splashes peeking behind the card */
+.splashLeft,
+.splashRight {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 16px 26px rgba(0, 92, 210, 0.22));
+}
+
+.splashLeft {
+  width: 190px;
+  height: 220px;
+  left: calc(50% - 315px);
+  top: 46%;
+  transform: translateY(-50%);
+  border-radius: 62% 38% 54% 46% / 44% 58% 42% 56%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.15) 26%, transparent 48%),
+    radial-gradient(circle at 70% 72%, rgba(0, 102, 255, 0.85) 0%, rgba(45, 168, 255, 0.65) 45%, rgba(165, 224, 255, 0.55) 100%);
+  box-shadow:
+    inset 6px 8px 16px rgba(255, 255, 255, 0.85),
+    inset -8px -10px 18px rgba(0, 74, 185, 0.45);
+}
+
+.splashRight {
+  width: 175px;
+  height: 195px;
+  right: calc(50% - 310px);
+  top: 56%;
+  transform: translateY(-50%);
+  border-radius: 44% 56% 40% 60% / 52% 42% 58% 48%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.18) 25%, transparent 46%),
+    radial-gradient(circle at 68% 70%, rgba(0, 114, 255, 0.82) 0%, rgba(56, 178, 255, 0.62) 48%, rgba(182, 232, 255, 0.52) 100%);
+  box-shadow:
+    inset 6px 8px 14px rgba(255, 255, 255, 0.85),
+    inset -8px -10px 18px rgba(0, 74, 185, 0.42);
+}
+
+/* Individual 3D water droplets */
+.droplet {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.4) 22%, transparent 42%),
+    radial-gradient(circle at 72% 76%, rgba(0, 96, 224, 0.55) 0%, rgba(72, 176, 255, 0.35) 50%, rgba(215, 240, 255, 0.55) 100%);
+  box-shadow:
+    inset 2px 3px 5px rgba(255, 255, 255, 0.9),
+    inset -2px -3px 6px rgba(0, 82, 198, 0.35),
+    0 10px 20px rgba(0, 88, 204, 0.22);
+}
+
+.drop1 { width: 34px; height: 34px; left: calc(50% - 305px); top: 18%; }
+.drop2 { width: 52px; height: 52px; left: calc(50% - 325px); top: 62%; }
+.drop3 { width: 22px; height: 22px; right: calc(50% - 295px); top: 28%; }
+.drop4 { width: 46px; height: 46px; right: calc(50% - 315px); bottom: 18%; }
+.drop5 { width: 18px; height: 18px; left: calc(50% - 265px); bottom: 20%; }
+
+/* Main frosted liquid-glass card */
+.glassCard {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  padding: 52px 30px 28px;
+  border-radius: 30px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(241, 249, 255, 0.72) 55%,
+    rgba(230, 244, 255, 0.78) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    0 24px 60px rgba(10, 92, 204, 0.16),
+    0 6px 18px rgba(10, 92, 204, 0.08),
+    inset 0 2px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 6px rgba(120, 190, 255, 0.32);
+  color: #0b335c;
+  text-align: center;
+}
+
+.glassCardEmbedded {
+  max-width: 100%;
+  padding: 46px 20px 22px;
+  border-radius: 26px;
+}
+
+/* Wider glass panel for cart & checkout */
+.glassPanel {
+  position: relative;
+  border-radius: 26px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(240, 249, 255, 0.74) 58%,
+    rgba(229, 244, 255, 0.78) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  box-shadow:
+    0 20px 48px rgba(10, 92, 204, 0.12),
+    0 4px 14px rgba(10, 92, 204, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 4px rgba(125, 195, 255, 0.26);
+  color: #0b335c;
+}
+
+/* Floating 3D glossy blue glass orb at top center */
+.orb {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.18) 28%, transparent 50%),
+    radial-gradient(circle at 50% 62%, #0073f5 0%, #24a4ff 52%, #7cd2ff 100%);
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 26px rgba(0, 102, 238, 0.32),
+    inset 0 4px 8px rgba(255, 255, 255, 0.78),
+    inset 0 -6px 12px rgba(0, 68, 180, 0.45);
+}
+
+.orbSmall {
+  position: static;
+  transform: none;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-width: 1.5px;
+  box-shadow:
+    0 8px 18px rgba(0, 102, 238, 0.26),
+    inset 0 3px 5px rgba(255, 255, 255, 0.78),
+    inset 0 -4px 8px rgba(0, 68, 180, 0.42);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0b335c;
+}
+
+.cardSubtitle {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #4f6f90;
+}
+
+/* Segmented pill switcher */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: rgba(214, 234, 255, 0.52);
+  border: 1px solid rgba(130, 188, 245, 0.42);
+  box-shadow: inset 0 2px 5px rgba(12, 80, 165, 0.08);
+}
+
+.segmentBtn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #365a80;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.segmentBtn:hover:not(:disabled) {
+  color: #0b335c;
+}
+
+.segmentActive {
+  background: linear-gradient(180deg, #3cb6ff 0%, #0678f8 55%, #0054d1 100%);
+  color: #ffffff;
+  box-shadow:
+    0 6px 16px rgba(0, 102, 238, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.segmentActive:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+/* Recessed frosted-glass input field with icon */
+.formStack {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 5px;
+}
+
+.fieldLabel {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #35587c;
+  padding-left: 6px;
+}
+
+.inputShell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(118, 178, 238, 0.48);
+  box-shadow:
+    inset 0 1px 3px rgba(12, 82, 168, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.inputShell:focus-within {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #1687ff;
+  box-shadow:
+    0 0 0 3px rgba(22, 135, 255, 0.16),
+    inset 0 1px 2px rgba(12, 82, 168, 0.05);
+}
+
+.inputIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  flex-shrink: 0;
+  color: #2b5a8a;
+  pointer-events: none;
+}
+
+.inputControl {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px 10px 0;
+  border: 0;
+  background: transparent;
+  color: #0b335c;
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.inputControl::placeholder {
+  color: #7b98b8;
+}
+
+.eyeToggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #4a6f96;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.eyeToggle:hover {
+  color: #0b335c;
+  background: rgba(22, 135, 255, 0.08);
+}
+
+/* Signature 3D glossy liquid-blue pill button */
+.glossyButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid rgba(112, 206, 255, 0.78);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3cbfff 0%, #077eff 46%, #0052d4 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 12px 26px rgba(0, 102, 238, 0.34),
+    0 2px 6px rgba(0, 74, 185, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 6px rgba(0, 48, 148, 0.42);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.glossyButton::before {
+  content: "";
+  position: absolute;
+  inset: 2px 10px auto 10px;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+.glossyButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 16px 32px rgba(0, 102, 238, 0.4),
+    inset 0 2px 3px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 6px rgba(0, 48, 148, 0.45);
+}
+
+.glossyButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.glossyButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary frosted-glass pill button */
+.glassButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 190, 245, 0.55);
+  background: rgba(255, 255, 255, 0.7);
+  color: #124072;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 6px 16px rgba(10, 92, 204, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.glassButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(22, 135, 255, 0.55);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 12px;
+  font-size: 0.76rem;
+  color: #6282a4;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 178, 236, 0.5), transparent);
+}
+
+.hintText {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #547597;
+}
+
+.hintText a {
+  color: #0066e6;
+  text-decoration: underline;
+}
+
+.alertBox {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 236, 238, 0.88);
+  border: 1px solid rgba(224, 72, 92, 0.35);
+  color: #9e1c2e;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 48px 14px 44px;
+    border-radius: 26px;
+  }
+  .glassCard {
+    padding: 48px 20px 24px;
+    border-radius: 24px;
+  }
+  .splashLeft,
+  .splashRight,
+  .droplet {
+    opacity: 0.55;
+  }
+}
